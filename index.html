@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Профессиональная фотогалерея</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .back-btn {
+            position: absolute;
+            left: 15px;
+            top: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            min-height: 44px;
+        }
+        
+        .back-btn:hover, .back-btn:active {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-5px);
+        }
+        
+        .share-btn {
+            position: absolute;
+            right: 15px;
+            top: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            min-height: 44px;
+        }
+        
+        .share-btn:hover, .share-btn:active {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+        
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            padding: 0 15px;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .home-page {
+            display: block;
+        }
+        
+        .profession-page {
+            display: none;
+        }
+        
+        .profession-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .profession-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            min-height: 280px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .profession-card:active {
+            transform: translateY(-5px) scale(0.98);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .profession-card-header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .profession-icon {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+        
+        .profession-card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        
+        .profession-card-body {
+            padding: 20px;
+        }
+        
+        .profession-description {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            height: 75px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .profession-stats {
+            display: flex;
+            justify-content: space-between;
+            background-color: #f9f9ff;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #6a11cb;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: #777;
+            margin-top: 5px;
+        }
+        
+        .profession-detail {
+            margin: 30px 0;
+        }
+        
+        .profession-info {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+        
+        .profession-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .profession-header-icon {
+            font-size: 2.5rem;
+            color: #6a11cb;
+            background-color: #f0f2ff;
+            padding: 18px;
+            border-radius: 50%;
+        }
+        
+        .profession-header-text h2 {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        
+        .profession-header-text p {
+            color: #777;
+            font-size: 1.1rem;
+        }
+        
+        .profession-full-description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 25px;
+        }
+        
+        .profession-details-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .detail-item {
+            background-color: #f9f9ff;
+            padding: 18px;
+            border-radius: 10px;
+            border-left: 4px solid #6a11cb;
+        }
+        
+        .detail-item h4 {
+            color: #6a11cb;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .detail-item p {
+            color: #666;
+        }
+        
+        /* ГАЛЕРЕЯ КАК СТЕНД */
+        .gallery-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.6rem;
+            color: #333;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .photo-count {
+            font-size: 0.95rem;
+            color: #6a11cb;
+            background-color: #f0f2ff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        
+        /* ФОТОГАЛЕРЕЯ КАК СТЕНД */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .photo-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .photo-card:active {
+            transform: translateY(-5px) scale(0.98);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+        
+        .photo-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 3px solid #6a11cb;
+        }
+        
+        .photo-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .photo-name {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+        
+        .photo-size {
+            color: #777;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .photo-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            color: #6a11cb;
+            cursor: pointer;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            padding: 10px 12px;
+            border-radius: 8px;
+            flex: 1;
+            justify-content: center;
+            min-height: 44px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .action-btn:active {
+            color: #2575fc;
+            background-color: #f0f2ff;
+        }
+        
+        .delete-btn {
+            color: #ff4757;
+        }
+        
+        .delete-btn:active {
+            color: #ff3742;
+            background-color: #fff0f1;
+        }
+        
+        .empty-gallery {
+            text-align: center;
+            padding: 60px 20px;
+            color: #777;
+            grid-column: 1 / -1;
+            background-color: #f9f9ff;
+            border-radius: 15px;
+            border: 3px dashed #ddd;
+        }
+        
+        .empty-gallery i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+        
+        .empty-gallery h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        .empty-gallery p {
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        /* КОМПАКТНАЯ ФОРМА ЗАГРУЗКИ */
+        .upload-section {
+            background-color: #f9f9ff;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-top: 25px;
+            border: 2px dashed #d1d9ff;
+        }
+        
+        .upload-section-title {
+            font-size: 1.2rem;
+            color: #6a11cb;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .upload-section-title i {
+            font-size: 1.4rem;
+        }
+        
+        .upload-area-compact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .upload-instructions {
+            flex: 1;
+            min-width: 280px;
+        }
+        
+        .upload-instructions p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+        
+        .upload-instructions ul {
+            color: #666;
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .upload-instructions li {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .upload-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            min-width: 250px;
+        }
+        
+        .upload-btn-compact {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 50px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .upload-btn-compact:active {
+            transform: translateY(-3px) scale(0.98);
+            box-shadow: 0 8px 20px rgba(106, 17, 203, 0.3);
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .upload-status {
+            text-align: center;
+            margin: 20px 0 0;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: white;
+            border-left: 4px solid #6a11cb;
+        }
+        
+        /* СЕКЦИЯ ДЛЯ ШЕРИНГА */
+        .share-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+        
+        .share-section h3 {
+            color: #6a11cb;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .share-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 12px;
+        }
+        
+        .share-btn-small {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 1rem;
+            text-align: left;
+            min-height: 60px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .share-btn-small:active {
+            transform: translateY(-5px) scale(0.98);
+            box-shadow: 0 8px 20px rgba(106, 17, 203, 0.3);
+        }
+        
+        .share-btn-small i {
+            font-size: 1.3rem;
+        }
+        
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+        }
+        
+        /* МОДАЛЬНЫЕ ОКНА */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            touch-action: none;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            max-width: 95%;
+            width: 100%;
+            max-height: 90vh;
+            overflow: hidden;
+        }
+        
+        .modal-header {
+            padding: 18px;
+            background-color: #f5f7fa;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-body {
+            padding: 18px;
+            max-height: 70vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .modal-img {
+            width: 100%;
+            max-height: 60vh;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+            min-width: 44px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .qr-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            touch-action: none;
+        }
+        
+        .qr-modal-content {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 95%;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+        
+        .qr-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+            min-width: 44px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .qr-code-container {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+        }
+        
+        #qrCode {
+            border: 8px solid white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 250px;
+            width: 100%;
+            height: auto;
+        }
+        
+        .qr-link {
+            background-color: #f5f7fa;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 15px 0;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 0.9rem;
+            max-height: 100px;
+            overflow-y: auto;
+        }
+        
+        .copy-btn {
+            background-color: #6a11cb;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .copy-btn:active {
+            background-color: #5a0db5;
+            transform: scale(0.98);
+        }
+        
+        /* АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ */
+        @media (max-width: 992px) {
+            .profession-cards {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+                padding-top: 10px;
+            }
+            
+            header p {
+                font-size: 1rem;
+            }
+            
+            .back-btn, .share-btn {
+                position: relative;
+                left: 0;
+                top: 0;
+                margin: 10px auto;
+                justify-content: center;
+                width: 100%;
+                max-width: 200px;
+                display: block;
+            }
+            
+            .profession-cards {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .profession-card {
+                min-height: auto;
+            }
+            
+            .profession-card-title {
+                font-size: 1.2rem;
+            }
+            
+            .profession-description {
+                height: auto;
+                min-height: 60px;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .photo-card img {
+                height: 220px;
+            }
+            
+            .share-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .upload-area-compact {
+                flex-direction: column;
+            }
+            
+            .upload-instructions, .upload-buttons {
+                min-width: 100%;
+                width: 100%;
+            }
+            
+            .profession-details-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .profession-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .profession-header-text h2 {
+                font-size: 1.6rem;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .profession-info, .gallery-section, .share-section, .upload-section {
+                padding: 20px;
+            }
+            
+            .photo-card img {
+                height: 200px;
+            }
+            
+            .action-btn {
+                font-size: 0.9rem;
+                padding: 8px 10px;
+            }
+            
+            .share-btn-small {
+                justify-content: center;
+                text-align: center;
+                padding: 14px 16px;
+            }
+            
+            .qr-modal-content {
+                padding: 20px;
+            }
+            
+            #qrCode {
+                max-width: 200px;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .profession-stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .stat-item {
+                width: 100%;
+            }
+            
+            .photo-actions {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 100%;
+            }
+        }
+        
+        /* ИСПРАВЛЕНИЕ ДЛЯ IOS SAFARI */
+        @supports (-webkit-touch-callout: none) {
+            .profession-card, .photo-card, .action-btn, .upload-btn-compact, .share-btn-small {
+                cursor: pointer;
+            }
+            
+            input, button, select, textarea {
+                font-size: 16px;
+            }
+            
+            .modal-body {
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+        
+        /* АНИМАЦИИ ДЛЯ УВЕДОМЛЕНИЙ */
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Главная страница -->
+    <div class="home-page" id="homePage">
+        <header>
+            <div class="container">
+                <h1><i class="fas fa-camera"></i> Профессиональная фотогалерея</h1>
+                <p>Выберите профессию для просмотра и загрузки фотографий</p>
+            </div>
+        </header>
+        
+        <main class="container">
+            <div class="profession-cards" id="professionCards">
+                <!-- Карточки профессий будут добавлены через JavaScript -->
+            </div>
+        </main>
+    </div>
+    
+    <!-- Страница профессии -->
+    <div class="profession-page" id="professionPage">
+        <header>
+            <button class="back-btn" id="backBtn">
+                <i class="fas fa-arrow-left"></i> Назад к профессиям
+            </button>
+            <button class="share-btn" id="shareBtn">
+                <i class="fas fa-share-alt"></i> Поделиться
+            </button>
+            <div class="container">
+                <h1 id="professionPageTitle">Профессия</h1>
+                <p id="professionPageSubtitle">Загрузка и просмотр фотографий</p>
+            </div>
+        </header>
+        
+        <main class="container">
+            <section class="profession-detail">
+                <!-- Описание профессии -->
+                <div class="profession-info" id="professionInfo">
+                    <!-- Информация о профессии будет добавлена через JavaScript -->
+                </div>
+                
+                <!-- Галерея фотографий -->
+                <div class="gallery-section">
+                    <h2 class="section-title">
+                        Фотографии по профессии
+                        <span class="photo-count" id="photoCount">0/10 фотографий</span>
+                    </h2>
+                    
+                    <!-- ГАЛЕРЕЯ ФОТОГРАФИЙ КАК СТЕНД -->
+                    <div class="gallery" id="photoGallery">
+                        <!-- Фотографии будут добавляться сюда -->
+                        <div class="empty-gallery" id="emptyGallery">
+                            <i class="fas fa-images"></i>
+                            <h3>Пока нет загруженных фотографий</h3>
+                            <p>Начните загрузку, чтобы увидеть их здесь</p>
+                        </div>
+                    </div>
+                    
+                    <!-- КОМПАКТНАЯ ФОРМА ЗАГРУЗКИ -->
+                    <div class="upload-section" id="uploadSection">
+                        <h3 class="upload-section-title">
+                            <i class="fas fa-cloud-upload-alt"></i> Добавить фотографии
+                        </h3>
+                        
+                        <div class="upload-area-compact">
+                            <div class="upload-instructions">
+                                <p>Загрузите фотографии, связанные с профессией <strong id="currentProfessionName"></strong>.</p>
+                                <ul>
+                                    <li>Можно загрузить до 10 фотографий</li>
+                                    <li>Поддерживаются форматы: JPG, PNG, GIF, WebP</li>
+                                    <li>Максимальный размер файла: 10 МБ</li>
+                                    <li>Фотографии сохраняются в вашем браузере</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="upload-buttons">
+                                <button class="upload-btn-compact" id="uploadBtn">
+                                    <i class="fas fa-plus"></i> Выбрать файлы
+                                </button>
+                                <input type="file" class="file-input" id="fileInput" accept="image/*" multiple>
+                                <button class="upload-btn-compact" id="uploadDragBtn" style="background: linear-gradient(135deg, #2575fc 0%, #2ed573 100%);">
+                                    <i class="fas fa-hand-pointer"></i> Перетащите файлы сюда
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="upload-status" id="uploadStatus">
+                            Готово к загрузке фотографий
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Секция для шеринга -->
+                <div class="share-section" id="shareSection">
+                    <h3><i class="fas fa-share-alt"></i> Поделиться этой страницей</h3>
+                    <div class="share-buttons">
+                        <button class="share-btn-small" id="copyLinkBtn">
+                            <i class="fas fa-link"></i> Скопировать ссылку
+                        </button>
+                        <button class="share-btn-small" id="showQRBtn">
+                            <i class="fas fa-qrcode"></i> Получить QR-код
+                        </button>
+                        <button class="share-btn-small" id="shareTelegramBtn">
+                            <i class="fab fa-telegram"></i> Поделиться в Telegram
+                        </button>
+                        <button class="share-btn-small" id="shareWhatsAppBtn">
+                            <i class="fab fa-whatsapp"></i> Поделиться в WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Модальное окно для просмотра фото -->
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Фотография</h3>
+                <button class="close-modal" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <img id="modalImage" class="modal-img" src="" alt="">
+                <div style="margin-top: 20px;">
+                    <p><strong>Профессия:</strong> <span id="modalProfession"></span></p>
+                    <p><strong>Размер:</strong> <span id="modalSize"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно для QR-кода -->
+    <div class="qr-modal" id="qrModal">
+        <div class="qr-modal-content">
+            <button class="qr-close" id="qrClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2><i class="fas fa-qrcode"></i> QR-код для этой страницы</h2>
+            <p>Отсканируйте QR-код, чтобы перейти прямо на эту страницу</p>
+            
+            <div class="qr-code-container">
+                <canvas id="qrCode"></canvas>
+            </div>
+            
+            <div class="qr-link" id="qrLinkText">
+                Загрузка ссылки...
+            </div>
+            
+            <button class="copy-btn" id="copyQRUrlBtn">
+                <i class="fas fa-copy"></i> Скопировать ссылку
+            </button>
+            
+            <p style="margin-top: 20px; color: #666; font-size: 0.9rem;">
+                QR-код можно сохранить как изображение: нажмите правой кнопкой мыши на QR-код и выберите "Сохранить изображение как"
+            </p>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© 2023 Профессиональная фотогалерея. Все права защищены.</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Система для загрузки и хранения фотографий по профессиональным направлениям</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Массив профессий
+            const professions = [
+                {
+                    id: 'operator',
+                    name: 'Оператор информационных систем и ресурсов',
+                    icon: 'fas fa-desktop',
+                    shortDescription: 'Специалист по работе с информационными системами',
+                    fullDescription: 'Оператор информационных систем и ресурсов — это специалист, который работает с компьютерными системами, базами данных, сетевыми ресурсами и обеспечивает их корректную работу. Профессия требует внимательности, технического мышления и умения работать с различными программными продуктами.',
+                    skills: ['Работа с операционными системами', 'Обслуживание компьютерной техники', 'Настройка программного обеспечения', 'Обеспечение информационной безопасности', 'Работа с базами данных'],
+                    responsibilities: ['Установка и настройка программного обеспечения', 'Обслуживание компьютерной техники и периферийных устройств', 'Обеспечение информационной безопасности', 'Резервное копирование данных', 'Техническая поддержка пользователей']
+                },
+                {
+                    id: 'cook',
+                    name: 'Повар-кондитер',
+                    icon: 'fas fa-birthday-cake',
+                    shortDescription: 'Мастер по приготовлению кондитерских изделий',
+                    fullDescription: 'Повар-кондитер — это специалист по созданию кондитерских изделий, десертов и выпечки. Профессия требует творческого подхода, точности и знания различных техник приготовления. Кондитер работает с тестом, кремами, шоколадом, создавая торты, пирожные, печенье, конфеты и другие сладости.',
+                    skills: ['Приготовление различных видов теста', 'Работа с кремами и начинками', 'Техники декорирования кондитерских изделий', 'Знание рецептов и технологий', 'Соблюдение санитарных норм'],
+                    responsibilities: ['Приготовление кондитерских изделий по рецептам', 'Разработка новых рецептов и оформление десертов', 'Контроль качества сырья и готовой продукции', 'Соблюдение санитарно-гигиенических норм', 'Оформление витрин и подача изделий']
+                },
+                {
+                    id: 'engine-repair',
+                    name: 'Техническое обслуживание и ремонт двигателей, систем и агрегатов автомобиля',
+                    icon: 'fas fa-car',
+                    shortDescription: 'Специалист по ремонту автомобильных двигателей',
+                    fullDescription: 'Специалист по техническому обслуживанию и ремонту двигателей, систем и агрегатов автомобиля занимается диагностикой, ремонтом и обслуживанием автомобильных двигателей и сопутствующих систем. В работе используются специальные инструменты, диагностическое оборудование и техническая документация.',
+                    skills: ['Диагностика неисправностей двигателя', 'Ремонт и замена деталей двигателя', 'Обслуживание топливной системы', 'Работа с системой охлаждения', 'Чтение технической документации'],
+                    responsibilities: ['Диагностика технического состояния двигателя', 'Ремонт и регулировка двигателя', 'Замена изношенных деталей и агрегатов', 'Обслуживание топливной системы и системы охлаждения', 'Контроль качества выполненных работ']
+                },
+                {
+                    id: 'car-mechanic',
+                    name: 'Мастер по ремонту и обслуживанию автомобилей',
+                    icon: 'fas fa-tools',
+                    shortDescription: 'Профессионал по комплексному ремонту автомобилей',
+                    fullDescription: 'Мастер по ремонту и обслуживанию автомобилей — это специалист широкого профиля, который выполняет комплексные работы по диагностике, ремонту и обслуживанию автомобилей различных марок и моделей. Включает работу с ходовой частью, тормозной системой, электрооборудованием и другими системами автомобиля.',
+                    skills: ['Комплексная диагностика автомобиля', 'Ремонт ходовой части и подвески', 'Работа с тормозной системой', 'Обслуживание электрооборудования', 'Кузовные работы'],
+                    responsibilities: ['Полная диагностика автомобиля', 'Ремонт и замена деталей ходовой части', 'Обслуживание тормозной системы', 'Ремонт электрооборудования', 'Выполнение кузовных работ']
+                },
+                {
+                    id: 'machine-operator',
+                    name: 'Машинист дорожных и строительных машин',
+                    icon: 'fas fa-tractor',
+                    shortDescription: 'Специалист по управлению строительной техникой',
+                    fullDescription: 'Машинист дорожных и строительных машин — это специалист, который управляет и обслуживает различную дорожно-строительную технику: экскаваторы, бульдозеры, автогрейдеры, катки и другую спецтехнику. Работа связана со строительством и ремонтом дорог, зданий и других сооружений.',
+                    skills: ['Управление дорожно-строительной техникой', 'Техническое обслуживание машин', 'Выполнение земляных работ', 'Работа с навесным оборудованием', 'Соблюдение техники безопасности'],
+                    responsibilities: ['Управление дорожно-строительной техникой', 'Выполнение земляных и строительных работ', 'Техническое обслуживание и мелкий ремонт машин', 'Соблюдение планов и чертежей работ', 'Обеспечение безопасности на рабочем месте']
+                },
+                {
+                    id: 'agricultural-master',
+                    name: 'Мастер сельскохозяйственного производства',
+                    icon: 'fas fa-seedling',
+                    shortDescription: 'Специалист по сельскохозяйственному производству',
+                    fullDescription: 'Мастер сельскохозяйственного производства — это специалист, который занимается организацией и ведением сельскохозяйственных работ, выращиванием сельскохозяйственных культур, уходом за растениями и животными. Профессия требует знаний в области агрономии, механизации сельского хозяйства, экономики и управления.',
+                    skills: ['Выращивание сельскохозяйственных культур', 'Организация сельскохозяйственных работ', 'Эксплуатация сельскохозяйственной техники', 'Контроль качества продукции', 'Планирование производства'],
+                    responsibilities: ['Организация и проведение полевых работ', 'Контроль за выращиванием сельскохозяйственных культур', 'Эксплуатация и обслуживание сельскохозяйственной техники', 'Контроль качества сельскохозяйственной продукции', 'Планирование производственного процесса']
+                }
+            ];
+            
+            // Элементы DOM
+            const homePage = document.getElementById('homePage');
+            const professionPage = document.getElementById('professionPage');
+            const backBtn = document.getElementById('backBtn');
+            const shareBtn = document.getElementById('shareBtn');
+            const professionCards = document.getElementById('professionCards');
+            const fileInput = document.getElementById('fileInput');
+            const uploadBtn = document.getElementById('uploadBtn');
+            const uploadDragBtn = document.getElementById('uploadDragBtn');
+            const uploadStatus = document.getElementById('uploadStatus');
+            const photoGallery = document.getElementById('photoGallery');
+            const emptyGallery = document.getElementById('emptyGallery');
+            const photoCount = document.getElementById('photoCount');
+            const imageModal = document.getElementById('imageModal');
+            const closeModal = document.getElementById('closeModal');
+            const qrModal = document.getElementById('qrModal');
+            const qrClose = document.getElementById('qrClose');
+            const copyLinkBtn = document.getElementById('copyLinkBtn');
+            const showQRBtn = document.getElementById('showQRBtn');
+            const shareTelegramBtn = document.getElementById('shareTelegramBtn');
+            const shareWhatsAppBtn = document.getElementById('shareWhatsAppBtn');
+            const copyQRUrlBtn = document.getElementById('copyQRUrlBtn');
+            const qrLinkText = document.getElementById('qrLinkText');
+            const currentProfessionName = document.getElementById('currentProfessionName');
+            
+            // Текущая выбранная профессия
+            let currentProfession = null;
+            let isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            
+            // Инициализация при загрузке
+            initializeHomePage();
+            checkURLForProfession();
+            
+            // Обработчики событий для мобильных устройств
+            backBtn.addEventListener(isMobile ? 'touchend' : 'click', goBackToHome);
+            shareBtn.addEventListener(isMobile ? 'touchend' : 'click', showShareOptions);
+            uploadBtn.addEventListener(isMobile ? 'touchend' : 'click', () => fileInput.click());
+            uploadDragBtn.addEventListener(isMobile ? 'touchend' : 'click', () => fileInput.click());
+            closeModal.addEventListener(isMobile ? 'touchend' : 'click', () => imageModal.style.display = 'none');
+            qrClose.addEventListener(isMobile ? 'touchend' : 'click', () => qrModal.style.display = 'none');
+            
+            // Кнопки для шеринга
+            copyLinkBtn.addEventListener(isMobile ? 'touchend' : 'click', copyPageLink);
+            showQRBtn.addEventListener(isMobile ? 'touchend' : 'click', showQRCode);
+            shareTelegramBtn.addEventListener(isMobile ? 'touchend' : 'click', shareToTelegram);
+            shareWhatsAppBtn.addEventListener(isMobile ? 'touchend' : 'click', shareToWhatsApp);
+            copyQRUrlBtn.addEventListener(isMobile ? 'touchend' : 'click', copyQRUrl);
+            
+            // Обработка перетаскивания файлов на кнопку
+            uploadDragBtn.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadDragBtn.style.transform = 'translateY(-3px) scale(1.05)';
+                uploadDragBtn.style.boxShadow = '0 12px 25px rgba(37, 117, 252, 0.4)';
+            });
+            
+            uploadDragBtn.addEventListener('dragleave', () => {
+                uploadDragBtn.style.transform = '';
+                uploadDragBtn.style.boxShadow = '';
+            });
+            
+            uploadDragBtn.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadDragBtn.style.transform = '';
+                uploadDragBtn.style.boxShadow = '';
+                
+                if (e.dataTransfer.files.length) {
+                    handleFiles(e.dataTransfer.files);
+                }
+            });
+            
+            // Обработка перетаскивания файлов на всю секцию загрузки
+            const uploadSection = document.getElementById('uploadSection');
+            uploadSection.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadSection.style.borderColor = '#6a11cb';
+                uploadSection.style.backgroundColor = '#f0f2ff';
+            });
+            
+            uploadSection.addEventListener('dragleave', () => {
+                uploadSection.style.borderColor = '#d1d9ff';
+                uploadSection.style.backgroundColor = '#f9f9ff';
+            });
+            
+            uploadSection.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadSection.style.borderColor = '#d1d9ff';
+                uploadSection.style.backgroundColor = '#f9f9ff';
+                
+                if (e.dataTransfer.files.length) {
+                    handleFiles(e.dataTransfer.files);
+                }
+            });
+            
+            // Обработка выбора файлов
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length) {
+                    handleFiles(e.target.files);
+                }
+            });
+            
+            // Закрытие модальных окон по клику вне их
+            imageModal.addEventListener('click', (e) => {
+                if (e.target === imageModal) imageModal.style.display = 'none';
+            });
+            
+            qrModal.addEventListener('click', (e) => {
+                if (e.target === qrModal) qrModal.style.display = 'none';
+            });
+            
+            // Функция проверки URL при загрузке страницы
+            function checkURLForProfession() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const professionId = urlParams.get('profession');
+                
+                if (professionId) {
+                    const profession = professions.find(p => p.id === professionId);
+                    if (profession) {
+                        openProfessionPage(profession);
+                    }
+                }
+            }
+            
+            // Функция обновления URL при открытии страницы профессии
+            function updateURLForProfession(professionId) {
+                const newURL = `${window.location.origin}${window.location.pathname}?profession=${professionId}`;
+                window.history.pushState({ profession: professionId }, '', newURL);
+            }
+            
+            // Функция получения текущей ссылки на страницу профессии
+            function getCurrentProfessionLink() {
+                if (!currentProfession) return window.location.href;
+                return `${window.location.origin}${window.location.pathname}?profession=${currentProfession.id}`;
+            }
+            
+            // Функция инициализации главной страницы
+            function initializeHomePage() {
+                professionCards.innerHTML = '';
+                
+                professions.forEach(profession => {
+                    const stats = getPhotosStatistics();
+                    const photoCountForProfession = stats[profession.id] || 0;
+                    
+                    const professionCard = document.createElement('div');
+                    professionCard.className = 'profession-card';
+                    professionCard.dataset.professionId = profession.id;
+                    
+                    professionCard.innerHTML = `
+                        <div class="profession-card-header">
+                            <i class="${profession.icon} profession-icon"></i>
+                            <div class="profession-card-title">${profession.name}</div>
+                        </div>
+                        <div class="profession-card-body">
+                            <div class="profession-description">${profession.shortDescription}</div>
+                            <div class="profession-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">${photoCountForProfession}</div>
+                                    <div class="stat-label">Фотографий</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">${getRandomInt(5, 95)}%</div>
+                                    <div class="stat-label">Популярность</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">${getDifficultyForProfession(profession.id)}/5</div>
+                                    <div class="stat-label">Сложность</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    professionCards.appendChild(professionCard);
+                    
+                    // Обработчик для мобильных устройств
+                    if (isMobile) {
+                        professionCard.addEventListener('touchend', function(e) {
+                            e.preventDefault();
+                            openProfessionPage(profession);
+                        });
+                    } else {
+                        professionCard.addEventListener('click', function() {
+                            openProfessionPage(profession);
+                        });
+                    }
+                });
+            }
+            
+            // Функция получения сложности профессии
+            function getDifficultyForProfession(professionId) {
+                const difficulties = {
+                    'operator': 4,
+                    'cook': 3,
+                    'engine-repair': 5,
+                    'car-mechanic': 5,
+                    'machine-operator': 5,
+                    'agricultural-master': 4
+                };
+                return difficulties[professionId] || 4;
+            }
+            
+            // Функция открытия страницы профессии
+            function openProfessionPage(profession) {
+                currentProfession = profession;
+                
+                // Обновляем заголовок
+                document.getElementById('professionPageTitle').textContent = profession.name;
+                document.getElementById('professionPageSubtitle').textContent = profession.shortDescription;
+                currentProfessionName.textContent = profession.name;
+                
+                // Обновляем информацию о профессии
+                updateProfessionInfo(profession);
+                
+                // Загружаем фотографии
+                loadProfessionPhotos(profession.id);
+                
+                // Обновляем URL
+                updateURLForProfession(profession.id);
+                
+                // Переключаем страницы
+                homePage.style.display = 'none';
+                professionPage.style.display = 'block';
+                
+                // Прокручиваем наверх
+                window.scrollTo(0, 0);
+            }
+            
+            // Функция возврата на главную страницу
+            function goBackToHome() {
+                // Обновляем URL для главной страницы
+                window.history.pushState({}, '', window.location.pathname);
+                
+                homePage.style.display = 'block';
+                professionPage.style.display = 'none';
+                currentProfession = null;
+                window.scrollTo(0, 0);
+            }
+            
+            // Функция показа опций шеринга
+            function showShareOptions() {
+                // Прокручиваем к секции шеринга внизу
+                document.getElementById('shareSection').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+            
+            // Функция копирования ссылки на страницу
+            function copyPageLink() {
+                const link = getCurrentProfessionLink();
+                navigator.clipboard.writeText(link).then(() => {
+                    showNotification('Ссылка скопирована в буфер обмена!');
+                }).catch(err => {
+                    console.error('Ошибка копирования: ', err);
+                    showNotification('Не удалось скопировать ссылку', true);
+                });
+            }
+            
+            // Функция показа QR-кода
+            function showQRCode() {
+                const link = getCurrentProfessionLink();
+                qrLinkText.textContent = link;
+                
+                // Генерируем QR-код
+                try {
+                    QRCode.toCanvas(document.getElementById('qrCode'), link, {
+                        width: 250,
+                        margin: 2,
+                        color: {
+                            dark: '#6a11cb',
+                            light: '#ffffff'
+                        }
+                    }, function(error) {
+                        if (error) console.error('Ошибка генерации QR-кода:', error);
+                    });
+                } catch (error) {
+                    console.error('Ошибка генерации QR-кода:', error);
+                }
+                
+                qrModal.style.display = 'flex';
+            }
+            
+            // Функция копирования URL из QR-модального окна
+            function copyQRUrl() {
+                const link = getCurrentProfessionLink();
+                navigator.clipboard.writeText(link).then(() => {
+                    showNotification('Ссылка скопирована в буфер обмена!');
+                });
+            }
+            
+            // Функция поделиться в Telegram
+            function shareToTelegram() {
+                const link = getCurrentProfessionLink();
+                const text = `Посмотрите фотографии по профессии "${currentProfession.name}"`;
+                const url = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`;
+                window.open(url, '_blank');
+            }
+            
+            // Функция поделиться в WhatsApp
+            function shareToWhatsApp() {
+                const link = getCurrentProfessionLink();
+                const text = `Посмотрите фотографии по профессии "${currentProfession.name}"`;
+                const url = `https://wa.me/?text=${encodeURIComponent(text + ' ' + link)}`;
+                window.open(url, '_blank');
+            }
+            
+            // Функция показа уведомления
+            function showNotification(message, isError = false) {
+                // Удаляем предыдущее уведомление, если есть
+                const existingNotification = document.querySelector('.notification');
+                if (existingNotification) existingNotification.remove();
+                
+                const notification = document.createElement('div');
+                notification.className = `notification ${isError ? 'error' : 'success'}`;
+                notification.textContent = message;
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background-color: ${isError ? '#ff4757' : '#2ed573'};
+                    color: white;
+                    padding: 15px 25px;
+                    border-radius: 10px;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                    z-index: 3000;
+                    animation: slideIn 0.3s ease;
+                    font-size: 16px;
+                    max-width: 90%;
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+            }
+            
+            // Функция обновления информации о профессии
+            function updateProfessionInfo(profession) {
+                const professionInfo = document.getElementById('professionInfo');
+                
+                professionInfo.innerHTML = `
+                    <div class="profession-header">
+                        <i class="${profession.icon} profession-header-icon"></i>
+                        <div class="profession-header-text">
+                            <h2>${profession.name}</h2>
+                            <p>${profession.shortDescription}</p>
+                        </div>
+                    </div>
+                    <div class="profession-full-description">
+                        ${profession.fullDescription}
+                    </div>
+                    <div class="profession-details-list">
+                        <div class="detail-item">
+                            <h4><i class="fas fa-cogs"></i> Основные навыки</h4>
+                            <ul>
+                                ${profession.skills.map(skill => `<li>${skill}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="detail-item">
+                            <h4><i class="fas fa-tasks"></i> Обязанности</h4>
+                            <ul>
+                                ${profession.responsibilities.map(resp => `<li>${resp}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Функция загрузки фотографий для профессии
+            function loadProfessionPhotos(professionId) {
+                const photos = getPhotosForProfession(professionId);
+                photoCount.textContent = `${photos.length}/10 фотографий`;
+                
+                photoGallery.innerHTML = '';
+                
+                if (photos.length === 0) {
+                    emptyGallery.style.display = 'block';
+                    photoGallery.appendChild(emptyGallery);
+                } else {
+                    emptyGallery.style.display = 'none';
+                    photos.forEach(photo => createPhotoCard(photo));
+                }
+            }
+            
+            // Функция обработки загруженных файлов
+            function handleFiles(files) {
+                if (!currentProfession) return;
+                
+                const currentPhotos = getPhotosForProfession(currentProfession.id);
+                const remainingSlots = 10 - currentPhotos.length;
+                
+                if (remainingSlots <= 0) {
+                    uploadStatus.innerHTML = `<span style="color: #ff4757;">Достигнут лимит в 10 фотографий. Удалите некоторые фотографии, чтобы добавить новые.</span>`;
+                    return;
+                }
+                
+                if (files.length > remainingSlots) {
+                    uploadStatus.innerHTML = `<span style="color: #ff4757;">Можно загрузить только ${remainingSlots} из ${files.length} фотографий (максимум 10 для профессии)</span>`;
+                    return;
+                }
+                
+                let uploadedCount = 0;
+                let errorCount = 0;
+                let skippedCount = 0;
+                
+                Array.from(files).slice(0, remainingSlots).forEach(file => {
+                    // Проверяем тип файла
+                    if (!file.type.startsWith('image/')) {
+                        errorCount++;
+                        return;
+                    }
+                    
+                    // Проверяем размер файла (10MB limit)
+                    if (file.size > 10 * 1024 * 1024) {
+                        errorCount++;
+                        return;
+                    }
+                    
+                    // Проверяем, не загружена ли уже такая фотография
+                    const existingPhotos = getPhotosForProfession(currentProfession.id);
+                    const isDuplicate = existingPhotos.some(photo => 
+                        photo.name === file.name && photo.size === file.size
+                    );
+                    
+                    if (isDuplicate) {
+                        skippedCount++;
+                        return;
+                    }
+                    
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const photo = {
+                            id: Date.now() + Math.random(),
+                            name: file.name,
+                            size: file.size,
+                            dataUrl: e.target.result,
+                            professionId: currentProfession.id,
+                            uploadDate: new Date().toISOString()
+                        };
+                        
+                        savePhoto(photo);
+                        createPhotoCard(photo);
+                        uploadedCount++;
+                        
+                        if (uploadedCount + skippedCount === Math.min(files.length, remainingSlots)) {
+                            let successMsg = `Успешно загружено ${uploadedCount} фотографий`;
+                            if (skippedCount > 0) successMsg += ` (${skippedCount} пропущено - уже существуют)`;
+                            if (errorCount > 0) successMsg += ` (${errorCount} не загружено из-за ограничений)`;
+                            
+                            uploadStatus.innerHTML = `<span style="color: #2ed573;">${successMsg}</span>`;
+                            
+                            const photos = getPhotosForProfession(currentProfession.id);
+                            photoCount.textContent = `${photos.length}/10 фотографий`;
+                            fileInput.value = '';
+                            updateHomePageStats();
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                });
+                
+                if (files.length > remainingSlots) {
+                    uploadStatus.innerHTML = `<span style="color: #ffa502;">Загружено ${Math.min(files.length, remainingSlots)} из ${files.length} фотографий (достигнут лимит)</span>`;
+                } else if (files.length > 0) {
+                    uploadStatus.innerHTML = `<span style="color: #2ed573;">Загрузка ${files.length} фотографий...</span>`;
+                }
+            }
+            
+            // Функция создания карточки фотографии
+            function createPhotoCard(photo) {
+                const formattedSize = formatFileSize(photo.size);
+                const uploadDate = new Date(photo.uploadDate).toLocaleDateString('ru-RU', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+                const profession = professions.find(p => p.id === photo.professionId);
+                
+                const photoCard = document.createElement('div');
+                photoCard.className = 'photo-card';
+                photoCard.dataset.photoId = photo.id;
+                
+                photoCard.innerHTML = `
+                    <img src="${photo.dataUrl}" alt="${photo.name}" loading="lazy">
+                    <div class="photo-info">
+                        <div class="photo-name">${photo.name.length > 30 ? photo.name.substring(0, 30) + '...' : photo.name}</div>
+                        <div class="photo-size">${formattedSize} · ${uploadDate}</div>
+                        <div class="photo-actions">
+                            <button class="action-btn view-btn" title="Увеличить">
+                                <i class="fas fa-expand"></i> Увеличить
+                            </button>
+                            <button class="action-btn delete-btn" title="Удалить">
+                                <i class="fas fa-trash"></i> Удалить
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                photoGallery.appendChild(photoCard);
+                
+                const deleteBtn = photoCard.querySelector('.delete-btn');
+                const viewBtn = photoCard.querySelector('.view-btn');
+                
+                // Обработчики для мобильных устройств
+                const eventType = isMobile ? 'touchend' : 'click';
+                
+                deleteBtn.addEventListener(eventType, function(e) {
+                    if (isMobile) e.preventDefault();
+                    if (confirm('Удалить эту фотографию?')) {
+                        deletePhoto(photo.id);
+                        photoCard.remove();
+                        
+                        const photos = getPhotosForProfession(currentProfession.id);
+                        photoCount.textContent = `${photos.length}/10 фотографий`;
+                        uploadStatus.innerHTML = `<span style="color: #2ed573;">Фотография удалена</span>`;
+                        updateHomePageStats();
+                        
+                        if (photos.length === 0) {
+                            emptyGallery.style.display = 'block';
+                            photoGallery.appendChild(emptyGallery);
+                        }
+                    }
+                });
+                
+                viewBtn.addEventListener(eventType, function(e) {
+                    if (isMobile) e.preventDefault();
+                    showImageModal(photo, profession);
+                });
+                
+                emptyGallery.style.display = 'none';
+            }
+            
+            // Функция показа модального окна с изображением
+            function showImageModal(photo, profession) {
+                const formattedSize = formatFileSize(photo.size);
+                const uploadDate = new Date(photo.uploadDate).toLocaleDateString('ru-RU', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                document.getElementById('modalTitle').textContent = photo.name;
+                document.getElementById('modalImage').src = photo.dataUrl;
+                document.getElementById('modalProfession').textContent = profession ? profession.name : 'Неизвестно';
+                document.getElementById('modalSize').textContent = `${formattedSize} (загружено: ${uploadDate})`;
+                
+                imageModal.style.display = 'flex';
+            }
+            
+            // Функции для работы с localStorage
+            function getAllPhotos() {
+                try {
+                    return JSON.parse(localStorage.getItem('professionalPhotos')) || [];
+                } catch (e) {
+                    console.error('Ошибка чтения из localStorage:', e);
+                    return [];
+                }
+            }
+            
+            function getPhotosForProfession(professionId) {
+                return getAllPhotos().filter(photo => photo.professionId === professionId);
+            }
+            
+            function savePhoto(photo) {
+                try {
+                    const allPhotos = getAllPhotos();
+                    allPhotos.push(photo);
+                    localStorage.setItem('professionalPhotos', JSON.stringify(allPhotos));
+                } catch (e) {
+                    console.error('Ошибка сохранения в localStorage:', e);
+                    showNotification('Ошибка сохранения фотографии', true);
+                }
+            }
+            
+            function deletePhoto(photoId) {
+                try {
+                    let allPhotos = getAllPhotos();
+                    allPhotos = allPhotos.filter(photo => photo.id !== photoId);
+                    localStorage.setItem('professionalPhotos', JSON.stringify(allPhotos));
+                } catch (e) {
+                    console.error('Ошибка удаления из localStorage:', e);
+                }
+            }
+            
+            function getPhotosStatistics() {
+                const allPhotos = getAllPhotos();
+                const stats = {};
+                professions.forEach(profession => stats[profession.id] = 0);
+                allPhotos.forEach(photo => {
+                    if (stats[photo.professionId] !== undefined) stats[photo.professionId]++;
+                });
+                return stats;
+            }
+            
+            function updateHomePageStats() {
+                const stats = getPhotosStatistics();
+                professions.forEach(profession => {
+                    const photoCountForProfession = stats[profession.id] || 0;
+                    const professionCard = document.querySelector(`.profession-card[data-profession-id="${profession.id}"]`);
+                    if (professionCard) {
+                        const statValue = professionCard.querySelector('.stat-value');
+                        if (statValue) statValue.textContent = photoCountForProfession;
+                    }
+                });
+            }
+            
+            // Вспомогательные функции
+            function formatFileSize(bytes) {
+                if (bytes < 1024) return bytes + ' Б';
+                else if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' КБ';
+                else return (bytes / 1048576).toFixed(1) + ' МБ';
+            }
+            
+            function getRandomInt(min, max) {
+                return Math.floor(Math.random() * (max - min + 1)) + min;
+            }
+            
+            // Обработка кнопки "Назад" в браузере
+            window.addEventListener('popstate', function(event) {
+                if (window.location.search.includes('profession=')) {
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const professionId = urlParams.get('profession');
+                    const profession = professions.find(p => p.id === professionId);
+                    if (profession) {
+                        openProfessionPage(profession);
+                    }
+                } else {
+                    goBackToHome();
+                }
+            });
+            
+            // Обработка свайпов на мобильных устройствах
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            document.addEventListener('touchstart', function(e) {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+            
+            document.addEventListener('touchend', function(e) {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+            
+            function handleSwipe() {
+                const swipeThreshold = 50;
+                const swipeDistance = touchEndX - touchStartX;
+                
+                // Свайп вправо для возврата назад
+                if (swipeDistance > swipeThreshold && professionPage.style.display !== 'none') {
+                    goBackToHome();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
